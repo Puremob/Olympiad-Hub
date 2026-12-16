@@ -1,143 +1,43 @@
 # Olympiad Hub
 
-Открытая библиотека олимпиадных материалов: уроки (теория, примеры, задачи для самостоятельного решения) и каталог задач с фильтром по олимпиадам.
+**A unified platform for students to prepare for academic olympiads.**
 
-Стек: Astro + React + TypeScript, контент в MDX с формулами KaTeX. Сайт собирается в статические файлы.
+## About
 
-## Быстрый старт
+Olympiad Hub is an educational platform designed to make preparation for academic olympiads more accessible, structured, and efficient.
 
-Нужен Node.js (текущая LTS-версия). Команды выполняйте в папке проекта:
+Many students who want to participate in olympiad competitions face difficulties finding quality learning materials, structured practice problems, and reliable educational resources. This often leads to wasted time searching for materials instead of focusing on learning and problem-solving.
 
-```bash
-npm install        # установить зависимости (один раз)
-npm run dev        # запустить сайт локально: http://localhost:4321
-npm run build      # собрать готовый сайт в папку dist/
-npm run preview    # посмотреть собранную версию
-npm run check      # проверить типы TypeScript и файлы .astro
-```
+Olympiad Hub aims to solve this problem by bringing educational resources, practice tasks, and learning tools together in one platform.
 
-## Структура
+## Key Features
 
-```
-src/
-  content/
-    lessons/      по одному .mdx на урок
-    problems/     по одному .mdx на задачу
-  data/olympiads.ts   список олимпиад
-  content.config.ts   схемы: какие поля обязательны у урока и задачи
-  components/         карточки, блоки Hint/Solution/Example/Answer, React-фильтры
-  pages/              страницы сайта
-  layouts/            общий каркас страницы
-  lib/                вспомогательные функции
-  styles/global.css   оформление и цвета (светлая и тёмная темы)
-public/               favicon
-```
+- **Structured Learning Materials** — Educational content organized by subjects and topics.
+- **Daily Tasks** — Regular exercises to encourage consistent learning and practice.
+- **Olympiad Problems** — A collection of problems designed to develop analytical and problem-solving skills.
+- **Progress Tracking** — Tools to monitor learning progress and completed activities.
+- **Learning Dashboard** — A centralized space to access learning materials and daily activities.
 
-Адреса страниц: `/`, `/lessons/`, `/lessons/<имя файла урока>/`, `/problems/`, `/problems/<имя файла задачи>/`.
+## Screenshots
 
-## Как добавить задачу
+### Main page
+![Main](screenshots/main.png)
+### Lessons page
+![Lessons](screenshots/Lessons.png)
+### Problems page
+![Problems](screenshots/Problems.png)
+## Tech Stack
 
-Создайте файл `src/content/problems/<имя>.mdx`. Имя файла становится адресом страницы, пишите его латиницей, цифрами и дефисами.
+- React
+- TypeScript
+- Vite
+- CSS
 
-```mdx
----
-title: "Название задачи"
-olympiad: imo          # ключ из src/data/olympiads.ts
-year: 1959             # необязательно
-number: 1              # номер задачи в варианте, необязательно
-direction: math        # math или info
-topic: "Теория чисел"
-level: 1               # 1 лёгкая, 2 средняя, 3 сложная
-lessons: [divisibility]   # имена файлов уроков, можно оставить пустым: []
----
+## Project Status
 
-Условие задачи. Формулы пишутся на LaTeX: $a^2 + b^2 = c^2$.
+Currently under development.
 
-<Hint>
+## Contributors
 
-Подсказка.
+Developed by the Olympiad Hub team.
 
-</Hint>
-
-<Solution>
-
-**Ответ:** ...
-
-Решение.
-
-</Solution>
-```
-
-Задача сама появится в каталоге, в своей группе олимпиады, и на страницах уроков, перечисленных в `lessons`. Если забыть обязательное поле, указать неизвестную олимпиаду или несуществующий урок, сборка остановится с понятной ошибкой.
-
-## Как добавить урок
-
-Создайте файл `src/content/lessons/<имя>.mdx`:
-
-```mdx
----
-title: "Название урока"
-direction: math
-topic: "Алгебра"
-level: 2
-order: 8               # место в списке и в переходах «предыдущий / следующий»
-lead: "Короткое описание для карточки."
----
-
-## Теория
-
-### Подраздел
-
-Текст урока.
-
-## Примеры
-
-<Example title="Пример 1">
-
-Условие примера.
-
-<Answer>
-
-Решение примера.
-
-</Answer>
-
-</Example>
-```
-
-Раздел «Задачи для самостоятельного решения» достраивается автоматически из задач, у которых в `lessons` указан этот урок. Заголовки второго уровня (`##`) становятся кнопками перехода вверху страницы.
-
-## Как добавить олимпиаду
-
-Допишите запись в `src/data/olympiads.ts`:
-
-```ts
-vsosh: { name: 'Всероссийская олимпиада школьников', short: 'ВсОШ' },
-```
-
-После этого можно указывать `olympiad: vsosh` у задач. Группа, кнопка фильтра и счётчики появятся сами.
-
-## Правила MDX
-
-MDX строже обычного Markdown:
-
-- Знаки `<`, `>`, `{`, `}` в обычном тексте использовать нельзя: MDX примет их за код. Неравенства и формулы пишите внутри `$...$`, код в обратных кавычках или в блоке с тремя обратными кавычками.
-- Вокруг `<Hint>`, `<Solution>`, `<Example>`, `<Answer>` оставляйте пустые строки, иначе текст внутри не разобьётся на абзацы.
-- Не ставьте перед строками отступ из четырёх пробелов: это превращается в блок кода.
-- Значения в шапке файла (`title`, `topic`, `lead`), в которых есть двоеточие, берите в кавычки.
-
-## Выкладка на GitHub Pages
-
-1. Создайте репозиторий на GitHub и загрузите проект в ветку `main`. Файл `package-lock.json`, появляющийся после `npm install`, тоже должен попасть в репозиторий.
-2. Откройте Settings → Pages и в поле Source выберите **GitHub Actions**.
-3. После каждого `git push` в `main` сайт пересобирается автоматически (файл `.github/workflows/deploy.yml`). Адрес будет `https://<ваш-логин>.github.io/<репозиторий>/`.
-
-Адрес и путь (`site` и `base`) определяются автоматически из имени репозитория, ничего вручную настраивать не нужно. Если репозиторий называется `<ваш-логин>.github.io`, сайт откроется в корне.
-
-Собственный домен: подключите его в Settings → Pages, а в `.github/workflows/deploy.yml` в задаче `build` добавьте переменную окружения `BASE_PATH: /` и при желании `SITE_URL: https://ваш-домен`.
-
-## Выкладка на Vercel
-
-1. Загрузите проект на GitHub.
-2. На vercel.com выберите Add New → Project и импортируйте репозиторий. Vercel сам определит Astro: команда сборки `npm run build`, папка результата `dist`.
-3. Каждый `git push` публикует новую версию. Настроек адреса не требуется, сайт открывается в корне.
