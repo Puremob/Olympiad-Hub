@@ -21,7 +21,7 @@ Olympiad Hub aims to solve this problem by bringing educational resources, pract
 ## Screenshots
 
 ### Main page
-![Main](screenshots/main.png)
+![Main](screenshots/Main.png)
 ### Lessons page
 ![Lessons](screenshots/Lessons.png)
 ### Problems page
