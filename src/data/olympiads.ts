@@ -21,6 +21,14 @@ export const OLYMPIADS = {
     short: 'Авторские',
     plainLabel: 'Авторская задача',
   },
+  kg: {
+    name: 'Государственная олимпиада Кыргызской Республики',
+    short: 'Олимпиада КР',
+  },
+
+  vsosh: { 
+    name: 'Всероссийская олимпиада школьников', 
+    short: 'ВсОШ', },  
 } satisfies Record<string, Olympiad>;
 
 export type OlympiadId = keyof typeof OLYMPIADS;
