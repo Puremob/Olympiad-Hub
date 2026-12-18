@@ -11,12 +11,19 @@ const links = [
   { id: 'problems', label: 'Задачи', path: 'problems' },
 ];
 ---
-
 <header class="topbar">
   <div class="wrap">
-    <a class="brand" href={url('')}>Olympiad Hub</a>
+    <a class="logo" href={url('')}>
+      <span class="logo-olympiad">Olympiad</span>
+      <span class="logo-hub">Hub</span>
+    </a>
+
     <nav aria-label="Основная навигация">
-      {links.map((l) => <a href={url(l.path)} aria-current={section === l.id ? 'page' : undefined}>{l.label}</a>)}
+      {links.map((l) => (
+        <a href={url(l.path)} aria-current={section === l.id ? 'page' : undefined}>
+          {l.label}
+        </a>
+      ))}
     </nav>
   </div>
 </header>
